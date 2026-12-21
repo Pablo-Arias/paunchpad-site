@@ -995,6 +995,16 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
   </div>
   <div class="note"><strong>One key, or one each</strong>By default the key and scale are Live's, shared by all the melodic sequencers. Tap the green pad at the end of the black keys and each melodic sequencer gets its <b>own root and scale</b>, saved with its track: a bass line in one key, a lead in another. Tap again to share one key. The default is <code>SHARED_KEY</code> in <code>Config.py</code>.</div>
   <div class="note"><strong>Key changes carry your clips</strong>Changing the key here also moves the notes of the clip <b>playing</b> on each melodic sequencer's track that uses it (all of them when the key is shared, only this one's otherwise). A new root moves every note by the nearest interval; a new scale moves notes by scale step, so the 3rd stays the 3rd. Live's Undo puts them back.</div>
+  <h3>Record your key changes</h3>
+  <p>In Pattern Settings, <kbd>Record</kbd> works like recording a clip in Session view, but it records the <b>root and scale changes</b> you play, then loops them: a chord progression for your whole set, played with one finger.</p>
+  <table>
+    <tr><th>Press Record</th><th>What happens</th></tr>
+    <tr><td>Once</td><td class="wrap">It <b>blinks red</b> until the next bar, then turns <b>red</b> and records. Press again while it blinks to cancel. With Live stopped, it waits for Play</td></tr>
+    <tr><td>Again</td><td class="wrap">It stays red, records to the end of the bar, then <b>loops</b> your changes</td></tr>
+    <tr><td>Once more</td><td class="wrap">The loop stops; the key stays where it is</td></tr>
+  </table>
+  <div class="note"><strong>The first bar counts</strong>The key you're in when recording starts is the first one: if you play nothing in the first bar, it replays in that key. Changes go on the nearest 1/8 note, so a press a bit early or late still lands in time.</div>
+  <div class="note"><strong>It keeps going while you play</strong>The changes loop in every view and mode, Session included; clips you launch are brought to the current key, and your melodies come back exactly as they were. A key you play by hand holds until the next recorded change. Outside Pattern Settings, Record is Live's session record, as usual. The loop isn't saved in the Set, and its changes go in Live's undo history, so stop it before using Undo.</div>
 </section>
 
 <!-- ================================================================== -->
