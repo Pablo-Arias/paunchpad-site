@@ -523,7 +523,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
     </div>
     <div class="vs-row">
       <div class="vs-before"><span class="tag">Launchpad Pro MK3</span><h4>Mutes in the mixer</h4><p>Individual drum sounds are muted in Live, on the Drum Rack. This was something I was used to doing from the pads with my Launchpad95 scripts.</p></div>
-      <div class="vs-after"><span class="tag">With Paunchpad</span><h4>Mute any sound from the pads</h4><p>The Mute button (the LPP's Print to Clip) mutes and unmutes the selected sound, or hold it and tap pads. Muted sounds keep their steps and show dim red.</p></div>
+      <div class="vs-after"><span class="tag">With Paunchpad</span><h4>Mute any sound from the pads</h4><p>The Mute button (the LPP's Print to Clip) mutes and unmutes the selected sound, or hold it and tap pads. Muted sounds keep their steps and show dim red, and a muted hat no longer cuts the other hats of its choke group.</p></div>
     </div>
     <div class="vs-row">
       <div class="vs-before"><span class="tag">Launchpad Pro MK3</span><h4>Custom modes made in Components</h4><p>Custom modes are designed in Novation Components and live on the grid; the scene buttons and Live's blue hand aren't part of them. Their controls send fixed messages, so what they control can't be changed from within the mode. I had rebuilt the blue hand in Max for Live.</p></div>
@@ -760,7 +760,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
       <tr><td>Fixed Length</td><td class="wrap">Hold + track buttons: 1–8 bars</td></tr>
     </table>
   </div>
-  <p>Press a bottom-row button again to go back to track select. The track buttons open sequencers in Session mode, in Device mode and in the sequencers, but not in Volume, Pan or Sends, nor in Note, Custom or LFO mode.</p>
+  <p>Press a bottom-row button again to go back to track select. The track buttons open sequencers in Session mode, in Volume, Pan, Sends and Device, and in the sequencers, but not in Note, Custom or LFO mode. <kbd>Shift</kbd> + a track button only selects the track.</p>
   <h3>Shift functions</h3>
   <table>
     <tr><th>Shift +</th><th>Action</th><th>Shift +</th><th>Action</th></tr>
@@ -856,12 +856,15 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
       </ul>
     </div>
   </div>
+  <h3>Chances that make sense</h3>
+  <p><b>Hold Probability</b> (right column, button 5) and <b>tap a drum pad</b>: every note of that sound gets a new chance to play, <b>high where that sound usually plays, low where it rarely does</b>. A kick keeps its beats while its extra notes come and go; a hi-hat keeps its off-beats. The harder you hit, the higher the chances. Tap twice within 0.6 s to keep the down-beats at 100%. <b>Tap again later to go back to normal</b>.</p>
   <h3>Velocity accents</h3>
   <p>To add life to a sound, <b>hold Velocity</b> (right column, button 4) and <b>tap a drum pad</b>. Every note of that sound in the pattern gets a new velocity: up on the accents, down on the weakest places, never more than <b>±17%</b> from the sound's usual velocity.</p>
   <table>
     <tr><th>Gesture</th><th>Accents on</th><th>Feel</th></tr>
     <tr><td>Velocity + tap a pad</td><td class="wrap"><b>Off-beats</b>: the “and” between beats. The beats go down</td><td class="wrap">Swingy, pushing</td></tr>
     <tr><td>Velocity + tap it <b>twice</b> within 0.6 s</td><td class="wrap"><b>Down-beats</b>: every beat, beat 1 of the bar the most. The 16ths in between go down</td><td class="wrap">Grounded, driving</td></tr>
+    <tr><td>Velocity + tap it <b>again later</b></td><td class="wrap"><b>Back to normal</b>: every note gets back the velocity it had</td><td class="wrap">As you wrote it</td></tr>
   </table>
   <div class="accents">
     <div class="accent-row"><span class="accent-name">Off-beats<small>one tap</small></span><div class="accent-bars"><span><i class="down" style="height:40%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="up" style="height:50%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="down" style="height:40%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="up" style="height:50%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="down" style="height:40%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="up" style="height:50%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="down" style="height:40%"></i></span><span><i class="down" style="height:15%"></i></span><span><i class="up" style="height:50%"></i></span><span><i class="down" style="height:15%"></i></span></div></div>
@@ -871,7 +874,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
   </div>
   <div class="cards pairs">
     <div class="card"><h4>Hit harder, go deeper</h4><p>How hard you tap sets the depth, on the same curve as the melodic sequencer's randomise: a soft tap moves notes by ±2% at most, a medium one by about ±8%, the hardest by up to <b>±17%</b>. Change the maximum with <code>VELOCITY_ACCENT_PERCENT</code> in <code>Config.py</code>.</p></div>
-    <div class="card"><h4>Tap again for another take</h4><p>Every tap re-draws the accents around the same usual velocity, so they never drift. Holding Velocity doesn't change the view you're in; tap Velocity on its own to open the Velocity view and see each note.</p></div>
+    <div class="card"><h4>Tap again to go back</h4><p>A tap more than 0.6 s after the last one puts back the exact velocities you had, and the next draws new accents, so you can switch between straight and accented as you play. Holding Velocity doesn't change the view you're in; tap Velocity on its own to open the Velocity view and see each note.</p></div>
   </div>
   <h3>Sound controls</h3>
   <p>The blue (−) and red (+) pads move the selected sound's first four parameters: those of its own device, such as a Simpler's Filter Freq, Filter Res, Start and Length. <b>Tap</b> for a small nudge, <b>hold</b> to keep moving. The harder you hit, the faster it moves: about 25 s for the full range at the softest, 1.7 s at the hardest. Selecting a sound also shows its device in Live.</p>
@@ -946,7 +949,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
     <tr><td>Duplicate + page, then pages</td><td class="wrap">Copy the page onto them</td></tr>
     <tr><td>Clear + page</td><td class="wrap">Erase the page's notes</td></tr>
     <tr><td>Shift + page</td><td class="wrap">A new <b>bass line or melody</b> on the page, or <b>randomise</b> it (see below)</td></tr>
-    <tr><td>Hold ▲ ▼ + page</td><td class="wrap"><b>Transpose</b> that page an octave up / down. With Shift: one note of the scale, staying in key. The grid doesn't move</td></tr>
+    <tr><td>Hold ▲ ▼ + page</td><td class="wrap"><b>Transpose</b> that page an octave up / down. With Shift: one note of the scale, staying in key. The grid goes to that page and its new notes, so you see them straight away</td></tr>
   </table>
   <div class="note"><strong>Never lose a note</strong>When the sequencer switches to a clip whose notes are all off the rows shown (a bass line two octaves down, say), the rows move to them. ▲ ▼ light white while notes are hidden above or below. Notes outside the scale have no row while Scale mode is on: Live's status bar tells you how many, and tapping the selected scale again shows everything (chromatic).</div>
   <div class="note"><strong>Changes on the beat</strong>Changing the loop while the clip plays takes effect at the <b>end of the page that's playing</b>, not after the whole old loop.</div>
@@ -994,7 +997,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
     </div>
   </div>
   <div class="note"><strong>One key, or one each</strong>By default the key and scale are Live's, shared by all the melodic sequencers. Tap the green pad at the end of the black keys and each melodic sequencer gets its <b>own root and scale</b>, saved with its track: a bass line in one key, a lead in another. Tap again to share one key. The default is <code>SHARED_KEY</code> in <code>Config.py</code>.</div>
-  <div class="note"><strong>Key changes carry your clips</strong>Changing the key here also moves the notes of the clip <b>playing</b> on each melodic sequencer's track that uses it (all of them when the key is shared, only this one's otherwise). A new root moves every note by the nearest interval; a new scale moves notes by scale step, so the 3rd stays the 3rd. Live's Undo puts them back.</div>
+  <div class="note"><strong>Key changes carry your clips</strong>Changing the key here also moves the notes of the clip <b>playing</b> on each melodic sequencer's track that uses it (all of them when the key is shared, only this one's otherwise). A new root moves every note by the nearest interval; a new scale moves notes by scale step, so the 3rd stays the 3rd. Live's Undo puts them back. Clips you generate or record follow too: if one isn't playing when the key changes, it's brought to the new key when you launch it.</div>
   <h3>Record your key changes</h3>
   <p>In Pattern Settings, <kbd>Record</kbd> works like recording a clip in Session view, but it records the <b>root and scale changes</b> you play, then loops them: a chord progression for your whole set, played with one finger.</p>
   <table>
@@ -1004,7 +1007,7 @@ pre.config .c { color: #7d7d8c; } pre.config .s { color: #ffb38a; } pre.config .
     <tr><td>Once more</td><td class="wrap">The loop stops; the key stays where it is</td></tr>
   </table>
   <div class="note"><strong>The first bar counts</strong>The key you're in when recording starts is the first one: if you play nothing in the first bar, it replays in that key. Changes go on the nearest 1/8 note, so a press a bit early or late still lands in time.</div>
-  <div class="note"><strong>It keeps going while you play</strong>The changes loop in every view and mode, Session included; clips you launch are brought to the current key, and your melodies come back exactly as they were. A key you play by hand holds until the next recorded change. Outside Pattern Settings, Record is Live's session record, as usual. The loop isn't saved in the Set, and its changes go in Live's undo history, so stop it before using Undo.</div>
+  <div class="note"><strong>It keeps going while you play</strong>The changes loop in every view and mode, Session included, and Live's status bar shows each new key; clips you launch are brought to the current key, and your melodies come back exactly as they were. A key you play by hand holds until the next recorded change. Outside Pattern Settings, Record is Live's session record, as usual. The loop isn't saved in the Set, and its changes go in Live's undo history, so stop it before using Undo.</div>
 </section>
 
 <!-- ================================================================== -->
